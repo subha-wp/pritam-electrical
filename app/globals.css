@@ -81,3 +81,121 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Card with a light that follows the pointer (components/motion/glow-card.tsx) */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    hsl(var(--primary) / 0.32),
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .glow-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary));
+  }
+  .glow-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Electricity moving along the wires in the solar scene */
+.current {
+  stroke-dasharray: 2 16;
+  animation: current 0.7s linear infinite;
+}
+.current-in {
+  animation-direction: reverse;
+}
+@keyframes current {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* Range input with the sun as its handle */
+.sun-slider {
+  --track: rgb(255 255 255 / 0.35);
+  --focus: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: grab;
+}
+.sun-slider.on-card {
+  --track: hsl(var(--muted-foreground) / 0.4);
+  --focus: hsl(var(--foreground));
+}
+.sun-slider:active {
+  cursor: grabbing;
+}
+.sun-slider:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.sun-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+}
+.sun-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+}
+.sun-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border: 0;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 0 6px rgb(250 204 21 / 0.3);
+}
+.sun-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 0 6px rgb(250 204 21 / 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}

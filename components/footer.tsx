@@ -22,6 +22,14 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
+                  href="/pm-surya-ghar"
+                  className="text-sm text-muted-foreground hover:text-primary"
+                >
+                  PM Surya Ghar Solar
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services"
                   className="text-sm text-muted-foreground hover:text-primary"
                 >
@@ -126,10 +134,10 @@ export function Footer() {
             © {new Date().getFullYear()} Pritam Electrical. All rights reserved.
             Developed With ❤️ by{" "}
             <a
-              href="https://www.nextcoder.co.in/"
+              href="https://codvix.in/"
               className="font-semibold text-primary"
             >
-              nextcoder
+              codvix.in
             </a>
           </p>
         </div>

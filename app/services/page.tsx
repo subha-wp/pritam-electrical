@@ -1,4 +1,6 @@
-import { Card } from "@/components/ui/card";
+import { GlowCard } from "@/components/motion/glow-card";
+import { PageHero } from "@/components/motion/page-hero";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -34,7 +36,6 @@ import {
   Mic2,
 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -245,23 +246,11 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="https://actionservicesgroup.com/wp-content/uploads/2022/07/Action-Services-Group-Electrical-Services_Abstract-Electrical-Wires-Banner.jpg"
-          alt="Our Services"
-          fill
-          className="object-cover brightness-50"
-          priority
-        />
-        <div className="relative container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Services</h1>
-          <p className="text-xl max-w-2xl mx-auto">
-            Comprehensive engineering solutions and supply services for
-            government and industrial projects
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our Services"
+        description="Comprehensive engineering solutions and supply services for government and industrial projects"
+        image="https://actionservicesgroup.com/wp-content/uploads/2022/07/Action-Services-Group-Electrical-Services_Abstract-Electrical-Wires-Banner.jpg"
+      />
 
       {/* Services Categories */}
       {categories.map((category) => (
@@ -269,33 +258,41 @@ export default function ServicesPage() {
           key={category.title}
           className="py-16 border-b last:border-b-0"
         >
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <div className="flex justify-center mb-4">
+          <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[1fr_2fr]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <div className="mb-4">
                 <category.icon className="h-12 w-12 text-primary" />
               </div>
-              <h2 className="text-3xl font-bold mb-4">{category.title}</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                {category.title}
+              </h2>
+              <p className="text-muted-foreground max-w-md">
                 {category.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {category.services.map((service) => (
-                <Card key={service.title} className="p-6">
-                  <service.icon className="h-12 w-12 text-primary mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4">
-                    {service.description}
-                  </p>
-                  <Button variant="link" className="p-0" asChild>
-                    <Link href="/contact" className="flex items-center">
-                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </Card>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {category.services.map((service, i) => (
+                <Reveal key={service.title} delay={(i % 2) * 0.1}>
+                  <GlowCard className="p-6">
+                    <service.icon className="h-12 w-12 text-primary mb-4" />
+                    <h3 className="text-xl font-semibold mb-2">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4">
+                      {service.description}
+                    </p>
+                    <Button
+                      variant="link"
+                      className="p-0 text-foreground"
+                      asChild
+                    >
+                      <Link href="/contact" className="flex items-center">
+                        Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </GlowCard>
+                </Reveal>
               ))}
             </div>
           </div>

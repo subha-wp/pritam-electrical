@@ -1,4 +1,6 @@
-import { Card } from "@/components/ui/card";
+import { GlowCard } from "@/components/motion/glow-card";
+import { PageHero } from "@/components/motion/page-hero";
+import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Metadata } from "next";
@@ -28,12 +30,12 @@ export default function ProjectsPage() {
       title: "3 Phase new services connection",
       category: "Government",
       description:
-        "Errection order for efecting 3 phase new services connection by new installation 25 kva DTR IRO PHE 1...Under Patharpratima C.C.C",
+        "Erection order for effecting 3 phase new services connection by new installation 25 kva DTR IRO PHE 1...Under Patharpratima C.C.C",
       image: "/wbsedcl.png",
       services: ["Transformer Installation", "New Connection"],
     },
     {
-      title: "Installation of 56 Nos. Single phase enerygy meter.",
+      title: "Installation of 56 Nos. Single phase energy meter.",
       category: "Government",
       description:
         "Single service Line with 2 core 4sq.mm/6sq.mm PVC cable and supply all materials for effecting new service under kulpi c.c.c",
@@ -44,7 +46,7 @@ export default function ProjectsPage() {
       title: "PWD Temporary / AI Work Electrical Installation",
       category: "Government",
       description:
-        "Temporary electrical installation and DG Set. for accommodation of CAPF for various locations of kulpi PS under sundarban police district. LokSobha - 2024",
+        "Temporary electrical installation and DG Set. for accommodation of CAPF for various locations of kulpi PS under sundarban police district. Lok Sabha - 2024",
       image: "/pwd.png",
       services: ["Electrical Installation", "Energy Management"],
     },
@@ -60,7 +62,7 @@ export default function ProjectsPage() {
       title: "SUNDARBAN POLICE DISTRICT / AI Work",
       category: "Government",
       description:
-        "Supply & Installation of Audio Visual on hire basis during the main brieing at kakdwip collage ground in c/w Ganga Sagar Mela -2025",
+        "Supply & Installation of Audio Visual on hire basis during the main briefing at kakdwip college ground in c/w Ganga Sagar Mela -2025",
       image: "/police.png",
       services: [
         "Sound System",
@@ -81,55 +83,45 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=400&fit=crop"
-          alt="Our Projects"
-          fill
-          className="object-cover brightness-50"
-          priority
-        />
-        <div className="relative container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Projects</h1>
-          <p className="text-xl max-w-2xl mx-auto">
-            Showcasing our expertise through successful electrical installations
-            and solutions
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our Projects"
+        description="Showcasing our expertise through successful electrical installations and solutions"
+        image="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=400&fit=crop"
+      />
 
       {/* Projects Grid */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.map((project) => (
-              <Card key={project.title} className="overflow-hidden">
-                <div className="relative h-48">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <div className="p-6">
-                  <Badge className="mb-2">{project.category}</Badge>
-                  <h3 className="text-xl font-semibold mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.services.map((service) => (
-                      <Badge key={service} variant="secondary">
-                        {service}
-                      </Badge>
-                    ))}
+            {projects.map((project, i) => (
+              <Reveal key={project.title} delay={(i % 2) * 0.1}>
+                <GlowCard>
+                  <div className="relative h-48">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-contain"
+                    />
                   </div>
-                </div>
-              </Card>
+                  <div className="p-6">
+                    <Badge className="mb-2">{project.category}</Badge>
+                    <h3 className="text-xl font-semibold mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.services.map((service) => (
+                        <Badge key={service} variant="secondary">
+                          {service}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </GlowCard>
+              </Reveal>
             ))}
           </div>
         </div>

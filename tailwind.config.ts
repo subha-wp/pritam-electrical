@@ -25,7 +25,11 @@ module.exports = {
           "100%": { transform: "translateX(0%)" },
         },
       },
+      fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
+      },
       colors: {
+        night: "#0b1f3a",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
